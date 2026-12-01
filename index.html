@@ -76,7 +76,7 @@
       <div class="section-title">3. M-Pesa Payment</div>
       <div class="mpesa-box">
         <p id="mpesa-label">Pay via M-Pesa Till (Buy Goods)</p>
-        <div class="till-num" id="mpesa-number">000000</div>
+        <div class="till-num" id="mpesa-number">5337116</div>
         <button type="button" class="copy-btn" onclick="copyNumber()">📋 Copy Number</button>
       </div>
 
@@ -94,13 +94,10 @@
   </div>
 
   <script>
-    // ==========================================
-    // EDIT THESE DETAILS BEFORE DEPLOYING
-    // ==========================================
     const CONFIG = {
-      whatsappNumber: "254743385942", //  WhatsApp number 
-      mpesaType: "Pay via M-Pesa Till (Buy Goods)", // "Pay via M-Pesa Buy goods"
-      mpesaNumber: "5337116", //Till number
+      whatsappNumber: "254743385942",
+      mpesaType: "Pay via M-Pesa Till (Buy Goods)",
+      mpesaNumber: "5337116",
       menu: [
         { id: "beef", name: "Beef Samosa (Large)", price: 50 },
         { id: "ndengu", name: "Ndengu / Veg Samosa", price: 30 },
@@ -109,7 +106,6 @@
         { id: "combo", name: "2 Beef Samosas + Chili", price: 100 }
       ]
     };
-    // ==========================================
 
     const quantities = {};
     document.getElementById("mpesa-label").innerText = CONFIG.mpesaType;
@@ -117,7 +113,7 @@
 
     const menuList = document.getElementById("menu-list");
     CONFIG.menu.forEach(item => {
-      quantities[item.id] = item.id === "beef" ? 2 : 0; // Default 2 beef samosas selected
+      quantities[item.id] = item.id === "beef" ? 2 : 0;
       const row = document.createElement("div");
       row.className = "item-row";
       row.innerHTML = `
