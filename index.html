@@ -7,7 +7,6 @@
   <style>
     :root {
       --orange: #f97316;
-      --orange-dark: #ea580c;
       --green: #16a34a;
       --green-dark: #15803d;
       --bg: #f8fafc;
@@ -17,7 +16,7 @@
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
     .container { max-width: 440px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); overflow: hidden; }
     .header { background: var(--orange); color: #fff; padding: 20px; text-align: center; }
-    .header h1 { margin: 0; font-size: 1.5rem; letter-spacing: 0.5px; }
+    .header h1 { margin: 0; font-size: 1.5rem; }
     .header p { margin: 6px 0 0; font-size: 0.9rem; opacity: 0.95; }
     .badge { display: inline-block; background: var(--green); color: #fff; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; margin-top: 8px; }
     .section { padding: 18px 20px; border-bottom: 1px solid #f1f5f9; }
@@ -27,18 +26,15 @@
     .item-info span { font-size: 0.85rem; color: var(--green); font-weight: 700; }
     .qty-controls { display: flex; align-items: center; gap: 10px; }
     .qty-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: 1.1rem; font-weight: bold; cursor: pointer; }
-    .qty-btn:active { background: #f1f5f9; }
     .qty-val { font-weight: 700; min-width: 20px; text-align: center; }
     label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
     input, select { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; margin-bottom: 14px; }
-    input:focus, select:focus { outline: none; border-color: var(--orange); }
     .mpesa-box { background: #f0fdf4; border: 1px dashed var(--green); border-radius: 12px; padding: 14px; text-align: center; }
     .mpesa-box p { margin: 0 0 6px; font-size: 0.85rem; color: #166534; }
     .till-num { font-size: 1.25rem; font-weight: 800; color: var(--green-dark); letter-spacing: 1px; }
     .copy-btn { margin-top: 8px; background: #fff; border: 1px solid var(--green); color: var(--green-dark); padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
     .total-bar { display: flex; justify-content: space-between; align-items: center; font-size: 1.15rem; font-weight: 800; margin-bottom: 14px; }
-    .submit-btn { width: 100%; background: var(--green); color: #fff; border: none; padding: 15px; border-radius: 12px; font-size: 1.05rem; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
-    .submit-btn:hover { background: var(--green-dark); }
+    .submit-btn { width: 100%; background: var(--green); color: #fff; border: none; padding: 15px; border-radius: 12px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
     .note { text-align: center; font-size: 0.78rem; color: #64748b; margin-top: 10px; }
   </style>
 </head>
@@ -58,10 +54,10 @@
     <div class="section">
       <div class="section-title">2. Delivery Details</div>
       <label for="cust-name">Your Name</label>
-      <input type="text" id="cust-name" placeholder="e.g. Mr. Kamau / Madam Grace" required />
+      <input type="text" id="cust-name" placeholder="e.g. Mr. Kamau / Madam Grace" />
 
       <label for="room">Marking Room / Block / Office</label>
-      <input type="text" id="room" placeholder="e.g. Hall B, Table 4 or Staffroom" required />
+      <input type="text" id="room" placeholder="e.g. Hall B, Table 4 or Staffroom" />
 
       <label for="slot">Delivery Time Slot</label>
       <select id="slot">
@@ -75,15 +71,15 @@
     <div class="section" style="border-bottom: none;">
       <div class="section-title">3. M-Pesa Payment</div>
       <div class="mpesa-box">
-        <p id="mpesa-label">Pay via M-Pesa Till (Buy Goods)</p>
-        <div class="till-num" id="mpesa-number">5337116</div>
-        <button type="button" class="copy-btn" onclick="copyNumber()">📋 Copy Number</button>
+        <p>Pay via M-Pesa Till (Buy Goods)</p>
+        <div class="till-num">5337116</div>
+        <button type="button" class="copy-btn" onclick="copyNumber()">📋 Copy Till Number</button>
       </div>
 
       <div style="margin-top: 16px;">
         <div class="total-bar">
           <span>Total Amount:</span>
-          <span id="total-price">KSh 0</span>
+          <span id="total-price">KSh 100</span>
         </div>
         <button type="button" class="submit-btn" onclick="sendWhatsApp()">
           Send Order on WhatsApp ➔
@@ -94,62 +90,50 @@
   </div>
 
   <script>
-    const CONFIG = {
-      whatsappNumber: "254743385942",
-      mpesaType: "Pay via M-Pesa Till (Buy Goods)",
-      mpesaNumber: "5337116",
-      menu: [
-        { id: "beef", name: "Beef Samosa (Large)", price: 50 },
-        { id: "ndengu", name: "Ndengu / Veg Samosa", price: 30 },
-        { id: "chicken", name: "Chicken Samosa (Large)", price: 60 },
-        { id: "potato", name: "Potato Samosa (Large)", price: 30 },
-        { id: "combo", name: "2 Beef Samosas + Chili", price: 100 }
-      ]
-    };
+    const MENU = [
+      { id: "beef", name: "Beef Samosa (Large)", price: 50 },
+      { id: "ndengu", name: "Ndengu / Veg Samosa", price: 30 },
+      { id: "chicken", name: "Chicken Samosa (Large)", price: 60 },
+      { id: "potato", name: "Potato Samosa (Large)", price: 30 },
+      { id: "combo", name: "2 Beef Samosas + Chili", price: 100 }
+    ];
 
-    const quantities = {};
-    document.getElementById("mpesa-label").innerText = CONFIG.mpesaType;
-    document.getElementById("mpesa-number").innerText = CONFIG.mpesaNumber;
-
+    const quantities = { beef: 2, ndengu: 0, chicken: 0, potato: 0, combo: 0 };
     const menuList = document.getElementById("menu-list");
-    CONFIG.menu.forEach(item => {
-      quantities[item.id] = item.id === "beef" ? 2 : 0;
+
+    MENU.forEach(function(item) {
       const row = document.createElement("div");
       row.className = "item-row";
-      row.innerHTML = `
-        <div class="item-info">
-          <h3>${item.name}</h3>
-          <span>KSh ${item.price}</span>
-        </div>
-        <div class="qty-controls">
-          <button type="button" class="qty-btn" onclick="updateQty('${item.id}', -1)">-</button>
-          <span class="qty-val" id="qty-${item.id}">${quantities[item.id]}</span>
-          <button type="button" class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
-        </div>
-      `;
+      row.innerHTML =
+        '<div class="item-info"><h3>' + item.name + '</h3><span>KSh ' + item.price + '</span></div>' +
+        '<div class="qty-controls">' +
+        '<button type="button" class="qty-btn" onclick="updateQty(\'' + item.id + '\', -1)">-</button>' +
+        '<span class="qty-val" id="qty-' + item.id + '">' + quantities[item.id] + '</span>' +
+        '<button type="button" class="qty-btn" onclick="updateQty(\'' + item.id + '\', 1)">+</button>' +
+        '</div>';
       menuList.appendChild(row);
     });
 
     function updateQty(id, change) {
       quantities[id] = Math.max(0, (quantities[id] || 0) + change);
-      document.getElementById(`qty-${id}`).innerText = quantities[id];
+      document.getElementById("qty-" + id).innerText = quantities[id];
       calculateTotal();
     }
 
     function calculateTotal() {
       let total = 0;
-      CONFIG.menu.forEach(item => {
+      MENU.forEach(function(item) {
         total += (quantities[item.id] || 0) * item.price;
       });
-      document.getElementById("total-price").innerText = `KSh ${total}`;
+      document.getElementById("total-price").innerText = "KSh " + total;
       return total;
     }
 
     function copyNumber() {
-      navigator.clipboard.writeText(CONFIG.mpesaNumber);
+      navigator.clipboard.writeText("5337116");
       const btn = document.querySelector(".copy-btn");
       btn.innerText = "✅ Copied!";
-      setTimeout(() => btn.innerText = "📋 Copy Number", 2000);
+      setTimeout(function() { btn.innerText = "📋 Copy Till Number"; }, 2000);
     }
 
     function sendWhatsApp() {
@@ -168,26 +152,23 @@
       }
 
       let itemsText = "";
-      CONFIG.menu.forEach(item => {
+      MENU.forEach(function(item) {
         if (quantities[item.id] > 0) {
-          itemsText += `• ${quantities[item.id]}x ${item.name} (KSh ${quantities[item.id] * item.price})\n`;
+          itemsText += "• " + quantities[item.id] + "x " + item.name + " (KSh " + (quantities[item.id] * item.price) + ")\n";
         }
       });
 
-      const message = `*NEW AKIRABITES ORDER* 🥟\n\n` +
-        `*Name:* ${name}\n` +
-        `*Location:* ${room}\n` +
-        `*Time Slot:* ${slot}\n\n` +
-        `*Order:*\n${itemsText}\n` +
-        `*Total:* KSh ${total}\n` +
-        `_Sent via AkiraBites Express Menu_`;
+      const message =
+        "*NEW AKIRABITES ORDER* 🥟\n\n" +
+        "*Name:* " + name + "\n" +
+        "*Location:* " + room + "\n" +
+        "*Time Slot:* " + slot + "\n\n" +
+        "*Order:*\n" + itemsText + "\n" +
+        "*Total:* KSh " + total + "\n" +
+        "_Sent via AkiraBites Express Menu_";
 
-        const url = `https://whatsapp.com{CONFIG.whatsappNumber}&text=${encodeURIComponent(message)}`;
-window.location.href = url;
-
+      window.location.href = "https://whatsapp.com" + encodeURIComponent(message);
     }
-
-    calculateTotal();
   </script>
 </body>
 </html>
